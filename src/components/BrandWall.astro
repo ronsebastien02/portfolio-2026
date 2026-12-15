@@ -1,0 +1,71 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { brandLogos } from '../data/brands';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteConfig.copy.clients;
+---
+
+<section id="clients" class="border-b border-hairline bg-paper py-20 sm:py-28">
+  <div class="site-wrap">
+    <!-- Section Header -->
+    <div class="mb-12 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <h2
+          data-split="lines"
+          class="font-display text-[clamp(2rem,1.35rem+2.5vw,3.5rem)] leading-[1.02] font-black tracking-[-0.03em] text-ink"
+        >
+          {copy.heading[locale]}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-base leading-relaxed text-ink-secondary">
+          {copy.subheading[locale]}
+        </p>
+      </div>
+    </div>
+
+    <!-- 21 Visual Brand Logos: Full color in a clean 7x3 Swiss editorial grid -->
+    <ul
+      aria-label={copy.heading[locale]}
+      class="grid grid-cols-3 border-t border-l border-hairline bg-surface sm:grid-cols-4 lg:grid-cols-7"
+    >
+      {brandLogos.map((logo) => (
+        <li class="brand-logo-cell group flex h-24 items-center justify-center border-r border-b border-hairline p-5 transition-colors hover:bg-paper sm:h-28 sm:p-6">
+          <img
+            src={withBase(logo.src)}
+            alt={logo.name}
+            title={logo.name}
+            width="160"
+            height="64"
+            loading="lazy"
+            decoding="async"
+            class:list={[
+              'brand-logo-img max-h-10 w-auto max-w-[85%] object-contain sm:max-h-11',
+              logo.blendMultiply && 'mix-blend-multiply',
+            ]}
+          />
+        </li>
+      ))}
+    </ul>
+
+    <!-- Real Agency Production Figures -->
+    <dl class="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+      {siteConfig.facts.map((fact) => (
+        <div class="border-l border-ink pl-5">
+          <dt class="font-display text-4xl leading-none font-black tracking-[-0.035em] text-ink tabular-nums sm:text-5xl">
+            {typeof fact.value === 'string' ? fact.value : fact.value[locale]}
+          </dt>
+          <dd class="mt-2.5 text-sm text-ink-secondary">
+            {fact.label[locale]}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

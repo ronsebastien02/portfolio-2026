@@ -1,0 +1,625 @@
+@import "./tokens.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--f-display);
+  --font-sans: var(--f-body);
+  --font-mono: var(--f-mono);
+
+  --color-paper: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-subtle: var(--c-subtle);
+  --color-ink: var(--c-fg);
+  --color-ink-secondary: var(--c-muted);
+  --color-hairline: var(--c-line);
+  --color-hairline-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--f-body);
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--f-body);
+    font-size: var(--t-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--c-fg);
+    color: var(--c-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  #main:focus {
+    outline: none;
+  }
+}
+
+/* Container rail: equal left & right edges, capped at 1440px */
+.site-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Skip link (first keyboard Tab stop) */
+.skip-link {
+  position: fixed;
+  left: var(--gutter);
+  top: var(--gutter);
+  z-index: calc(var(--z-loader) + 1);
+  padding: 0.65em 1.1em;
+  background-color: var(--c-fg);
+  color: var(--c-bg);
+  font-size: var(--t-s);
+  font-weight: 500;
+  transform: translateY(-220%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Hidden-until-revealed only on desktop when JS & motion are active (mobile paints hero instantaneously) */
+@media (min-width: 768px) {
+  html.js.motion [data-split],
+  html.js.motion [data-reveal] {
+    visibility: hidden;
+  }
+}
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+[data-split] > *,
+[data-split] > * > * {
+  text-indent: 0;
+}
+[data-split] > :first-child,
+[data-split] > :first-child > :first-child {
+  text-indent: inherit;
+}
+
+/* Signature RUSHES vertical display masthead */
+.vertical-masthead {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Film leader loader (first paint only) */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: grid;
+  align-content: end;
+  padding: var(--gutter);
+  background-color: var(--c-fg);
+  color: var(--c-bg);
+  clip-path: inset(0% 0% 0% 0%);
+}
+.loader__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+.loader__name {
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.loader__count {
+  font-family: var(--f-mono);
+  font-size: clamp(1rem, 2vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+}
+.loader__bar {
+  height: 1px;
+  margin-top: calc(var(--u) * 1.4);
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+html:not(.js) #loader,
+#loader[hidden] {
+  display: none;
+}
+@media (max-width: 767px) {
+  #loader {
+    display: none !important;
+  }
+}
+
+/* Shutter page transition curtain */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-curtain);
+  color: var(--c-bg);
+}
+
+/* Cursor follower (augments native cursor, never hides it) */
+#cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+#cursor.is-ready {
+  opacity: 1;
+}
+#cursor span {
+  display: grid;
+  place-items: center;
+  min-width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--c-fg);
+  color: var(--c-bg);
+  font-family: var(--f-body);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.42s var(--ease-out);
+}
+#cursor.is-active span {
+  transform: translate(-50%, -50%) scale(1);
+}
+@media (hover: none), (pointer: coarse) {
+  #cursor {
+    display: none;
+  }
+}
+
+/* Primary button with pointer-side flood fill (one consistent CTA voice) */
+.btn-action {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid var(--c-fg);
+  font-family: var(--f-body);
+  font-size: var(--t-s);
+  font-weight: 500;
+  overflow: clip;
+  cursor: pointer;
+  transition: color 0.3s var(--ease-soft), transform 0.2s var(--ease-soft);
+}
+.btn-action:active {
+  transform: scale(0.98);
+}
+.btn-action--solid {
+  background-color: var(--c-fg);
+  color: var(--c-bg);
+}
+.btn-action--solid .btn__fill {
+  background-color: var(--c-accent);
+}
+.btn-action--solid.is-filled,
+.btn-action--solid:active {
+  color: var(--c-surface);
+  border-color: var(--c-accent);
+}
+.btn-action--outline {
+  background-color: var(--c-surface);
+  color: var(--c-fg);
+}
+.btn-action--outline .btn__fill {
+  background-color: var(--c-fg);
+}
+.btn-action--outline.is-filled,
+.btn-action--outline:active {
+  color: var(--c-bg);
+}
+.btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: circle(0% at 50% 50%);
+}
+.btn-action:active .btn__fill {
+  clip-path: circle(155% at 50% 50%);
+}
+
+/* Brand identity hover treatment (vermilion hairline draw + subtle role shift) */
+.brand-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s var(--ease-out);
+}
+.brand-link__role {
+  transition: translate 0.35s var(--ease-out), color 0.25s var(--ease-soft);
+}
+@media (hover: hover) {
+  .brand-link:hover::after {
+    transform: scaleX(1);
+  }
+  .brand-link:hover .brand-link__role {
+    translate: 3px 0;
+    color: var(--c-fg);
+  }
+}
+.brand-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Kinetic letter-roll treatment for nav links using ::after so screen readers never double text */
+.roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 9px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s var(--ease-out);
+}
+.roll__mask {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.25;
+}
+.roll__text {
+  display: block;
+  transition: translate 0.4s var(--ease-out);
+}
+.roll__mask::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--c-accent);
+  translate: 0 115%;
+  transition: translate 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .roll:hover .roll__text {
+    translate: 0 -115%;
+  }
+  .roll:hover .roll__mask::after {
+    translate: 0 0;
+  }
+  .roll:hover::after {
+    transform: scaleX(1);
+  }
+}
+.roll:focus-visible .roll__text {
+  translate: 0 -115%;
+}
+.roll:focus-visible .roll__mask::after {
+  translate: 0 0;
+}
+.roll:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Locale toggle inactive link with matching pointer-side flood */
+.locale-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: inline-flex;
+  min-height: 40px;
+  min-width: 40px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.65rem;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  transition: color 0.28s var(--ease-soft);
+}
+.locale-btn .btn__fill {
+  background-color: var(--c-accent);
+}
+.locale-btn.is-filled,
+.locale-btn:active {
+  color: var(--c-surface);
+}
+
+/* Inline editorial links (persistent underline at rest per WCAG 1.4.1) */
+.editorial-link {
+  text-decoration: none;
+  background: linear-gradient(var(--c-fg) 0 0) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s var(--ease-out), color 0.25s var(--ease-soft);
+}
+@media (hover: hover) {
+  .editorial-link:hover {
+    background-size: 100% 2px;
+    color: var(--c-accent);
+  }
+}
+.editorial-link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* Leftward back-arrow nudge */
+.arrow-back {
+  display: inline-block;
+  transition: translate 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  a:hover .arrow-back,
+  button:hover .arrow-back {
+    translate: -4px 0;
+  }
+}
+.arrow-nudge {
+  display: inline-block;
+  transition: translate 0.3s var(--ease-out);
+}
+@media (hover: hover) {
+  .group:hover .arrow-nudge,
+  a:hover .arrow-nudge,
+  button:hover .arrow-nudge {
+    translate: 4px 0;
+  }
+}
+
+/* Work reel card frame tightening & watch pill lift */
+.reel-gate {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  overflow: clip;
+  background-color: var(--c-fg);
+}
+.reel-gate__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.65s var(--ease-out);
+}
+.reel-gate__pill {
+  transition: translate 0.32s var(--ease-out), background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
+}
+@media (hover: hover) {
+  .reel-card:hover .reel-gate__img,
+  .reel-card:focus-within .reel-gate__img {
+    scale: 1.035;
+  }
+  .reel-card:hover .reel-gate__pill,
+  .reel-card:focus-within .reel-gate__pill {
+    translate: 0 -3px;
+    background-color: var(--c-fg);
+    color: var(--c-bg);
+  }
+}
+
+/* Filter tab state with crisp bottom accent bar sweep on hover */
+.filter-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--c-line);
+  background-color: var(--c-bg);
+  color: var(--c-muted);
+  font-size: var(--t-s);
+  font-weight: 500;
+  cursor: pointer;
+  overflow: clip;
+  transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), translate 0.25s var(--ease-out);
+}
+.filter-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out);
+}
+@media (hover: hover) {
+  .filter-tab:hover {
+    border-color: var(--c-fg);
+    color: var(--c-fg);
+    translate: 0 -2px;
+  }
+  .filter-tab:hover::after {
+    transform: scaleX(1);
+  }
+}
+.filter-tab.is-active {
+  border-color: var(--c-fg);
+  background-color: var(--c-fg);
+  color: var(--c-bg);
+}
+@media (hover: hover) {
+  .filter-tab.is-active:hover {
+    color: var(--c-bg);
+    border-color: var(--c-accent);
+  }
+}
+
+/* Conveyor Belt Hero Cards: smooth lift & sibling focus dim on fine pointer hover */
+.conveyor-card {
+  transition:
+    translate 0.45s var(--ease-out),
+    opacity 0.38s var(--ease-soft),
+    border-color 0.3s var(--ease-soft);
+}
+.conveyor-card__img {
+  transition: scale 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .conveyor-viewport:hover .conveyor-card:not(:hover) {
+    opacity: 0.62;
+  }
+  .conveyor-card:hover,
+  .conveyor-card:focus-visible {
+    opacity: 1;
+    translate: 0 -10px;
+    border-color: var(--c-fg);
+    z-index: 2;
+  }
+  .conveyor-card:hover .conveyor-card__img,
+  .conveyor-card:focus-visible .conveyor-card__img {
+    scale: 1.04;
+  }
+}
+
+/* Brand Logo Wall: crisp full color at rest with gentle lift on hover */
+.brand-logo-img {
+  opacity: 0.95;
+  transition:
+    opacity 0.3s var(--ease-soft),
+    scale 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .brand-logo-cell:hover .brand-logo-img {
+    opacity: 1;
+    scale: 1.07;
+  }
+}
+.brand-logo-cell:focus-within .brand-logo-img {
+  opacity: 1;
+}
+
+/* Horizontal filmstrip minimal scrollbar */
+.filmstrip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.filmstrip-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.filmstrip-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.filmstrip-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--c-line-strong);
+}
+
+/* Lightbox scroll lock */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* Reduced motion strict fallback */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .roll__text,
+  .roll__mask::after {
+    translate: none !important;
+  }
+  .roll__mask::after {
+    display: none;
+  }
+  .roll:focus-visible,
+  .roll:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .btn-action:focus-visible .btn__fill,
+  .btn-action:hover .btn__fill {
+    clip-path: none;
+  }
+}

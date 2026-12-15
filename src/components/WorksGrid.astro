@@ -1,0 +1,161 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { projects, type DeliverableCategory } from '../data/projects';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteConfig.copy.works;
+const watchLabel = siteConfig.copy.hero.watch[locale];
+
+const categoryKeys: Array<'all' | DeliverableCategory> = [
+  'all',
+  'brand-reels',
+  'motion-graphics',
+  'product-ads',
+];
+
+const getCount = (key: 'all' | DeliverableCategory) =>
+  key === 'all' ? projects.length : projects.filter((p) => p.category === key).length;
+
+const caseHref = (slug: string) =>
+  locale === 'en' ? withBase(`work/${slug}/`) : withBase(`id/work/${slug}/`);
+---
+
+<section id="works" class="border-b border-hairline bg-surface py-20 sm:py-28">
+  <div class="site-wrap">
+    <!-- Section Header + Filter Bar -->
+    <div class="mb-12 flex flex-col justify-between gap-8 border-b border-hairline pb-8 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <h2
+          data-split="lines"
+          class="font-display text-[clamp(2rem,1.35rem+2.5vw,3.5rem)] leading-[1.02] font-black tracking-[-0.03em] text-ink"
+        >
+          {copy.heading[locale]}
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+          {copy.subheading[locale]}
+        </p>
+      </div>
+
+      <!-- Deliverable Type Filters (44px accessible targets) -->
+      <div
+        role="tablist"
+        aria-label="Filter reels by deliverable"
+        class="flex flex-wrap gap-2"
+      >
+        {categoryKeys.map((key) => (
+          <button
+            type="button"
+            role="tab"
+            data-filter-btn={key}
+            aria-selected={key === 'all' ? 'true' : 'false'}
+            class:list={['filter-tab', key === 'all' && 'is-active']}
+          >
+            <span>{copy.filters[key][locale]}</span>
+            <span class="ml-1.5 font-mono text-xs opacity-65 tabular-nums">{getCount(key)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Strictly 9:16 Vertical Editorial Grid (2-col on mobile cuts scroll slog in half; 5-col on xl = 2 complete rows) -->
+    <div
+      id="works-grid"
+      class="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-[repeat(4,minmax(0,1fr))] xl:grid-cols-[repeat(5,minmax(0,1fr))]"
+    >
+      {projects.map((project) => (
+        <article
+          data-project-card
+          data-category={project.category}
+          class="reel-card flex min-w-0 flex-col"
+        >
+          <button
+            type="button"
+            data-open-project={project.id}
+            data-hover-video={project.videoUrl}
+            data-cursor={copy.preview[locale]}
+            class="reel-gate group cursor-pointer border border-hairline text-left"
+          >
+            <img
+              src={withBase(project.posterUrl)}
+              alt={project.alt[locale]}
+              width="720"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+              class="reel-gate__img"
+            />
+
+            {project.videoUrl && (
+              <video
+                data-preview-video
+                muted
+                loop
+                playsinline
+                preload="none"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            )}
+
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent"
+            ></div>
+
+            <!-- RUSHES-inspired White Watch Pill (accessible name matches visible text cleanly) -->
+            <span class="reel-gate__pill absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 bg-surface px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-ink">
+              <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 12 12" aria-hidden="true">
+                <polygon points="2,1 11,6 2,11" />
+              </svg>
+              <span>{watchLabel}</span>
+              <span class="sr-only"> {project.client} {project.title[locale]}</span>
+              <span class="font-mono text-[11px] opacity-70 tabular-nums" aria-hidden="true">{project.duration}</span>
+            </span>
+
+            <span
+              aria-hidden="true"
+              class="absolute top-3 right-3 z-10 bg-ink/80 px-2 py-0.5 font-mono text-[11px] text-paper tabular-nums"
+            >
+              {project.index}
+            </span>
+          </button>
+
+          <!-- Clean Metadata: Aligned single-line headers, concise tool badges (zero truncation) -->
+          <div class="mt-3 flex flex-1 flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-ink-secondary sm:text-xs">
+                <span class="whitespace-nowrap">{copy.filters[project.category][locale]}</span>
+                <span class="truncate">{project.industryShort[locale]}</span>
+              </div>
+              <h3 class="mt-1 font-display text-sm leading-snug font-extrabold tracking-[-0.015em] text-ink sm:text-base">
+                <a
+                  href={caseHref(project.slug)}
+                  class="inline-flex min-h-[32px] items-center transition-colors hover:text-accent"
+                >
+                  {project.client}
+                </a>
+              </h3>
+              <p class="text-xs text-ink-secondary sm:text-sm">
+                {project.title[locale]}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 border-t border-hairline pt-2 text-[11px] sm:text-xs">
+              <span class="whitespace-nowrap text-ink-secondary">{project.toolsShort}</span>
+              <a
+                href={caseHref(project.slug)}
+                class="editorial-link inline-flex min-h-[32px] shrink-0 items-center font-medium text-ink"
+              >
+                {copy.readCase[locale]}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,187 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const about = siteConfig.copy.about;
+const footer = siteConfig.copy.footer;
+const contact = siteConfig.contact;
+
+const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
+  contact.whatsappMessage[locale]
+)}`;
+const enUrl = withBase('');
+const idUrl = withBase('id/');
+---
+
+<section id="about" class="bg-paper py-20 sm:py-28">
+  <div class="site-wrap">
+    <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+      <!-- Left: First-person Ex-Agency Bio -->
+      <div class="lg:col-span-6">
+        <h2
+          data-split="lines"
+          class="font-display text-[clamp(2rem,1.35rem+2.5vw,3.4rem)] leading-[1.02] font-black tracking-[-0.03em] text-ink"
+        >
+          {about.heading[locale]}
+        </h2>
+
+        <div class="mt-6 space-y-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
+          {about.paragraphs[locale].map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+
+        {siteConfig.cv.enabled && (
+          <div class="mt-8">
+            <a
+              href={withBase(siteConfig.cv.fileUrl)}
+              download
+              data-fill
+              class="btn-action btn-action--outline"
+            >
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span>{siteConfig.cv.label[locale]}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- Right: Direct Inquiry Surface (Email, WhatsApp, LinkedIn) -->
+      <div id="contact" class="scroll-mt-24 lg:col-span-6">
+        <div class="border border-ink bg-surface p-6 sm:p-10">
+          <h3 class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl">
+            {about.contactHeading[locale]}
+          </h3>
+          <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+            {about.contactSub[locale]}
+          </p>
+
+          <!-- Primary Email CTA + Copy Action -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${contact.email}`}
+              data-fill
+              class="btn-action btn-action--solid"
+            >
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span>{about.emailCta[locale]}</span>
+              <svg class="arrow-nudge h-3.5 w-3.5 stroke-current" viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={contact.email}
+              data-label-default={about.copyEmail[locale]}
+              data-label-copied={about.copied[locale]}
+              data-fill
+              class="btn-action btn-action--outline"
+            >
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span data-copy-label>{about.copyEmail[locale]}</span>
+            </button>
+          </div>
+
+          <!-- Direct Channel List -->
+          <div class="mt-8 divide-y divide-hairline border-t border-hairline">
+            <div class="flex items-center justify-between gap-4 py-2">
+              <span class="text-sm text-ink-secondary">Email</span>
+              <a
+                href={`mailto:${contact.email}`}
+                class="editorial-link inline-flex min-h-[44px] items-center text-sm font-medium text-ink sm:text-base"
+              >
+                {contact.email}
+              </a>
+            </div>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex min-h-[52px] items-center justify-between gap-4 py-4 transition-colors hover:text-accent"
+            >
+              <span class="text-sm text-ink-secondary">WhatsApp</span>
+              <span class="inline-flex items-center gap-2 text-sm font-medium text-ink sm:text-base">
+                <span>{contact.whatsappDisplay}</span>
+                <svg class="arrow-nudge h-3.5 w-3.5 stroke-current" viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+                </svg>
+              </span>
+            </a>
+
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex min-h-[52px] items-center justify-between gap-4 py-4 transition-colors hover:text-accent"
+            >
+              <span class="text-sm text-ink-secondary">LinkedIn</span>
+              <span class="inline-flex items-center gap-2 text-sm font-medium text-ink sm:text-base">
+                <span>{contact.linkedinLabel}</span>
+                <svg class="arrow-nudge h-3.5 w-3.5 stroke-current" viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Monumental Editorial Closing Footer -->
+<footer class="border-t border-hairline bg-paper pt-16 pb-10">
+  <div class="site-wrap">
+    <!-- Giant Footer Masthead -->
+    <div class="flex flex-col justify-between gap-6 border-b border-hairline pb-10 lg:flex-row lg:items-end">
+      <p class="font-display text-[clamp(2.5rem,1.4rem+6.5vw,7rem)] leading-[0.88] font-black tracking-[-0.045em] text-ink uppercase">
+        {siteConfig.name}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <span class="text-xs text-ink-secondary tabular-nums" data-jakarta-time>
+          Jakarta WIB
+        </span>
+        <div class="inline-flex items-center gap-2">
+          <a
+            href={enUrl}
+            class:list={[
+              'min-h-[44px] inline-flex items-center px-1',
+              locale === 'en' ? 'font-semibold text-ink underline underline-offset-4' : 'text-ink-secondary hover:text-ink',
+            ]}
+          >
+            English
+          </a>
+          <span class="text-ink-secondary">/</span>
+          <a
+            href={idUrl}
+            class:list={[
+              'min-h-[44px] inline-flex items-center px-1',
+              locale === 'id' ? 'font-semibold text-ink underline underline-offset-4' : 'text-ink-secondary hover:text-ink',
+            ]}
+          >
+            Indonesia
+          </a>
+        </div>
+        <a href="#top" class="editorial-link inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-medium text-ink">
+          {footer.backToTop[locale]}
+        </a>
+      </div>
+    </div>
+
+    <!-- Honest Colophon Line -->
+    <div class="mt-6 flex flex-col justify-between gap-2 text-xs text-ink-secondary sm:flex-row sm:items-center">
+      <p>© 2026 {siteConfig.name}. {siteConfig.location[locale]}.</p>
+      <p>{footer.colophon[locale]}</p>
+    </div>
+  </div>
+</footer>

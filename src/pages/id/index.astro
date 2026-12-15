@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import HeroFilmstrip from '../../components/HeroFilmstrip.astro';
+import WorksGrid from '../../components/WorksGrid.astro';
+import BrandWall from '../../components/BrandWall.astro';
+import Services from '../../components/Services.astro';
+import AboutContact from '../../components/AboutContact.astro';
+import VideoLightbox from '../../components/VideoLightbox.astro';
+---
+
+<BaseLayout locale="id" showLoader={true}>
+  <Navbar locale="id" />
+  <main id="main" tabindex="-1">
+    <HeroFilmstrip locale="id" />
+    <WorksGrid locale="id" />
+    <BrandWall locale="id" />
+    <Services locale="id" />
+    <AboutContact locale="id" />
+  </main>
+  <VideoLightbox locale="id" />
+</BaseLayout>

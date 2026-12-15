@@ -1,0 +1,28 @@
+# Build output & local QA artifacts
+dist/
+.astro/
+.shots/
+.jury/
+.hallmark/
+.taste-skill/
+
+# Local Antigravity skills & raw unoptimized source logos (optimized versions live in public/logos/)
+.agents/
+brand logo/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

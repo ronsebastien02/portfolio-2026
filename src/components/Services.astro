@@ -1,0 +1,80 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteConfig.copy.practice;
+---
+
+<section id="services" class="border-b border-hairline bg-surface py-20 sm:py-28">
+  <div class="site-wrap">
+    <!-- Asymmetric Split Ledger (Sticky Left Practice + Stacked Right Collaboration Rows) -->
+    <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+      <!-- Left Sticky Column: Heading + Honest Hybrid Toolstack -->
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24">
+          <h2
+            data-split="lines"
+            class="font-display text-[clamp(2rem,1.35rem+2.5vw,3.4rem)] leading-[1.02] font-black tracking-[-0.03em] text-ink"
+          >
+            {copy.heading[locale]}
+          </h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-ink-secondary">
+            {copy.subheading[locale]}
+          </p>
+
+          <!-- Production Pipeline Ledger -->
+          <div class="mt-10 border-t border-hairline pt-6">
+            <h3 class="text-sm font-semibold text-ink">
+              {copy.toolHeading[locale]}
+            </h3>
+            <dl class="mt-4 divide-y divide-hairline">
+              {siteConfig.tools.map((tool) => (
+                <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[175px_1fr] sm:gap-4">
+                  <dt class="text-sm font-semibold text-ink">{tool.name}</dt>
+                  <dd class="text-sm leading-relaxed text-ink-secondary">
+                    {tool.role[locale]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Three Wide Editorial Collaboration Rows (NOT 3 equal boxes) -->
+      <div class="lg:col-span-7">
+        <div class="border-t border-ink">
+          {copy.models.map((model) => (
+            <div class="group border-b border-hairline py-8 transition-colors hover:bg-paper/80 sm:px-4 sm:py-10">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-4">
+                  <span class="font-mono text-xs text-ink-secondary tabular-nums">
+                    {model.index}
+                  </span>
+                  <h3 class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-3xl">
+                    {model.title[locale]}
+                  </h3>
+                </div>
+                <span class="text-sm text-ink-secondary">
+                  {model.audience[locale]}
+                </span>
+              </div>
+
+              <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary sm:pl-9">
+                {model.description[locale]}
+              </p>
+
+              <p class="mt-4 text-sm font-medium text-ink sm:pl-9">
+                {model.scope[locale]}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

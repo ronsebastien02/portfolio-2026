@@ -1,0 +1,120 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  isInnerPage?: boolean;
+  altHref?: string;
+}
+
+const { locale, isInnerPage = false, altHref } = Astro.props;
+const nav = siteConfig.copy.nav;
+const homeUrl = locale === 'en' ? withBase('') : withBase('id/');
+const enUrl = altHref && locale === 'id' ? altHref : withBase('');
+const idUrl = altHref && locale === 'en' ? altHref : withBase('id/');
+const anchorPrefix = isInnerPage ? homeUrl : '';
+---
+
+<header class="sticky top-0 z-50 border-b border-hairline bg-paper/95 backdrop-blur-md">
+  <div class="site-wrap flex h-16 items-center justify-between gap-4">
+    <!-- Left: Identity with crisp vermilion hairline draw & role shift on hover -->
+    <a href={homeUrl} class="brand-link text-ink">
+      <span class="font-display text-base font-extrabold tracking-[-0.02em]">
+        {siteConfig.displayName}
+      </span>
+      <span class="brand-link__role hidden text-sm text-ink-secondary sm:inline">
+        {siteConfig.roleTitle[locale]}
+      </span>
+    </a>
+
+    <!-- Right: Accessible single-name kinetic roll nav + Locale toggle -->
+    <div class="flex items-center gap-3 sm:gap-7">
+      <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+        <a href={`${anchorPrefix}#works`} class="roll text-sm font-medium text-ink">
+          <span class="roll__mask" data-label={nav.works[locale]}>
+            <span class="roll__text">{nav.works[locale]}</span>
+          </span>
+        </a>
+        <a href={`${anchorPrefix}#clients`} class="roll text-sm font-medium text-ink">
+          <span class="roll__mask" data-label={nav.clients[locale]}>
+            <span class="roll__text">{nav.clients[locale]}</span>
+          </span>
+        </a>
+        <a href={`${anchorPrefix}#services`} class="roll text-sm font-medium text-ink">
+          <span class="roll__mask" data-label={nav.practice[locale]}>
+            <span class="roll__text">{nav.practice[locale]}</span>
+          </span>
+        </a>
+        <a href={`${anchorPrefix}#contact`} class="roll text-sm font-medium text-ink">
+          <span class="roll__mask" data-label={nav.contact[locale]}>
+            <span class="roll__text">{nav.contact[locale]}</span>
+          </span>
+        </a>
+      </nav>
+
+      <!-- Language Switcher: Active locale is static indicator; inactive locale uses pointer flood -->
+      <div
+        role="group"
+        aria-label="Language"
+        class="inline-flex border border-hairline bg-surface"
+      >
+        {locale === 'en' ? (
+          <span
+            aria-current="page"
+            class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center bg-ink px-2.5 text-xs font-medium text-paper"
+          >
+            EN
+          </span>
+        ) : (
+          <a href={enUrl} data-fill class="locale-btn text-ink-secondary">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span>EN</span>
+          </a>
+        )}
+
+        {locale === 'id' ? (
+          <span
+            aria-current="page"
+            class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center bg-ink px-2.5 text-xs font-medium text-paper"
+          >
+            ID
+          </span>
+        ) : (
+          <a href={idUrl} data-fill class="locale-btn text-ink-secondary">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span>ID</span>
+          </a>
+        )}
+      </div>
+
+      <a
+        href={`${anchorPrefix}#contact`}
+        data-fill
+        class="btn-action btn-action--solid !min-h-[40px] !px-3.5 !py-0 !text-xs md:!hidden"
+      >
+        <span class="btn__fill" aria-hidden="true"></span>
+        <span>{nav.contact[locale]}</span>
+      </a>
+    </div>
+  </div>
+
+    <!-- Compact Mobile Section Jump Bar (non-sticky so header stays sleek single-row; no duplicate Contact) -->
+</header>
+
+<nav
+  aria-label="Sections"
+  class="border-b border-hairline bg-surface md:hidden"
+>
+  <div class="site-wrap flex items-center justify-between gap-4">
+    <a href={`${anchorPrefix}#works`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink">
+      {nav.works[locale]}
+    </a>
+    <a href={`${anchorPrefix}#clients`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink-secondary">
+      {nav.clients[locale]}
+    </a>
+    <a href={`${anchorPrefix}#services`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink-secondary">
+      {nav.practice[locale]}
+    </a>
+  </div>
+</nav>

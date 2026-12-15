@@ -1,0 +1,227 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { projects } from '../data/projects';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const lb = siteConfig.copy.lightbox;
+const filters = siteConfig.copy.works.filters;
+
+const caseHref = (slug: string) =>
+  locale === 'en' ? withBase(`work/${slug}/`) : withBase(`id/work/${slug}/`);
+
+const payload = {
+  projects: projects.map((p) => ({
+    id: p.id,
+    index: p.index,
+    client: p.client,
+    title: p.title[locale],
+    category: p.category,
+    categoryLabel: filters[p.category][locale],
+    industry: p.industry[locale],
+    duration: p.duration,
+    role: p.role[locale],
+    tools: p.tools.join(', '),
+    credit: p.credit[locale],
+    summary: p.summary[locale],
+    posterUrl: withBase(p.posterUrl),
+    videoUrl: p.videoUrl ? withBase(p.videoUrl) : '',
+    caseUrl: caseHref(p.slug),
+  })),
+  showreel: {
+    id: '__showreel__',
+    index: '00',
+    client: siteConfig.name,
+    title: siteConfig.showreel.title[locale],
+    category: 'brand-reels',
+    categoryLabel: 'Showreel 2026',
+    industry: 'FMCG, Beauty, F&B, Automotive',
+    duration: siteConfig.showreel.duration,
+    role: siteConfig.roleTitle[locale],
+    tools: 'Premiere Pro, After Effects, Photoshop, CapCut Pro',
+    credit: siteConfig.location[locale],
+    summary: siteConfig.copy.hero.sentence[locale],
+    posterUrl: withBase(siteConfig.showreel.posterUrl),
+    videoUrl: siteConfig.showreel.videoUrl ? withBase(siteConfig.showreel.videoUrl) : '',
+    caseUrl: '',
+  },
+};
+---
+
+<!-- Serialized project data consumed by src/motion/setup.ts -->
+<script
+  id="portfolio-projects-json"
+  type="application/json"
+  set:html={JSON.stringify(payload)}
+></script>
+
+<!-- Full-Screen 9:16 Vertical Cinema Lightbox Modal -->
+<div
+  id="video-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="lb-title"
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-[var(--c-backdrop)] p-3 backdrop-blur-sm sm:p-6"
+>
+  <div class="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden border border-paper/20 bg-paper text-ink lg:grid lg:grid-cols-[auto_minmax(0,1fr)]">
+    <!-- Left: True 9:16 Vertical Cinema Stage -->
+    <div class="relative flex items-center justify-center bg-ink p-4 sm:p-6">
+      <div class="relative aspect-[9/16] h-[54vh] max-h-[760px] w-auto overflow-hidden bg-ink sm:h-[68vh] lg:h-[82vh]">
+        <!-- Direct Cloudflare R2 HTML5 Video Player -->
+        <video
+          id="lb-video"
+          poster={withBase(projects[0].posterUrl)}
+          playsinline
+          loop
+          preload="metadata"
+          class="hidden h-full w-full object-cover"
+        ></video>
+
+        <!-- Clean Stand-In Frame when videoUrl is empty -->
+        <div id="lb-placeholder" class="relative hidden h-full w-full overflow-hidden">
+          <img
+            id="lb-poster"
+            src={withBase(projects[0].posterUrl)}
+            alt={projects[0].alt[locale]}
+            width="720"
+            height="1280"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 text-paper">
+            <p class="text-xs font-medium text-paper/90">{lb.standinHeading[locale]}</p>
+            <p class="mt-1 text-xs leading-relaxed text-paper/75">
+              {lb.standinNote[locale]}
+            </p>
+          </div>
+        </div>
+
+        <!-- Custom Zero-Watermark Video Controls -->
+        <div
+          id="lb-controls"
+          class="absolute inset-x-0 bottom-0 hidden flex-col gap-2 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 text-paper"
+        >
+          <div
+            id="lb-progress-track"
+            class="relative h-2.5 w-full cursor-pointer py-1"
+            role="slider"
+            aria-label="Video timeline"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="h-1 w-full bg-white/30">
+              <div id="lb-progress-fill" class="h-full w-0 bg-white"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="lb-play-toggle"
+                class="min-h-[34px] cursor-pointer bg-white px-3 text-xs font-medium text-ink"
+              >
+                Pause
+              </button>
+              <button
+                type="button"
+                id="lb-mute-toggle"
+                class="min-h-[34px] cursor-pointer border border-white/40 px-2.5 text-xs text-white"
+              >
+                Sound on
+              </button>
+            </div>
+            <span id="lb-timecode" class="font-mono text-xs text-white/85 tabular-nums">
+              00:00 / 00:00
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Editorial Project Details -->
+    <div class="flex flex-col justify-between overflow-y-auto bg-paper p-5 sm:p-8" data-lenis-prevent>
+      <div>
+        <div class="flex items-center justify-between border-b border-hairline pb-4">
+          <span id="lb-index" class="font-mono text-xs text-ink-secondary tabular-nums">
+            Reel 01 / 10
+          </span>
+          <button
+            type="button"
+            data-lb-close
+            class="min-h-[40px] cursor-pointer border border-hairline bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            {lb.close[locale]}
+          </button>
+        </div>
+
+        <div class="mt-6">
+          <p id="lb-category" class="text-sm text-ink-secondary"></p>
+          <h3
+            id="lb-title"
+            class="mt-1.5 font-display text-2xl leading-tight font-extrabold tracking-[-0.02em] text-ink sm:text-3xl"
+          ></h3>
+          <p id="lb-summary" class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base"></p>
+        </div>
+
+        <dl class="mt-6 divide-y divide-hairline border-t border-b border-hairline text-sm">
+          <div class="grid grid-cols-[100px_1fr] gap-3 py-2.5">
+            <dt class="text-ink-secondary">{lb.client[locale]}</dt>
+            <dd id="lb-client" class="font-medium text-ink"></dd>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] gap-3 py-2.5">
+            <dt class="text-ink-secondary">{lb.industry[locale]}</dt>
+            <dd id="lb-industry" class="text-ink"></dd>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] gap-3 py-2.5">
+            <dt class="text-ink-secondary">{lb.role[locale]}</dt>
+            <dd id="lb-role" class="text-ink"></dd>
+          </div>
+          <div class="grid grid-cols-[100px_1fr] gap-3 py-2.5">
+            <dt class="text-ink-secondary">{lb.tools[locale]}</dt>
+            <dd id="lb-tools" class="text-ink"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-6 space-y-2.5 pt-4">
+        <a
+          id="lb-case-link"
+          href="#"
+          data-lb-close
+          data-fill
+          class="btn-action btn-action--solid w-full justify-between"
+        >
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span>{lb.readCase[locale]}</span>
+          <svg class="arrow-nudge h-3.5 w-3.5 stroke-current" viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+          </svg>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="lb-prev"
+            class="min-h-[44px] cursor-pointer border border-hairline bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            {lb.prev[locale]}
+          </button>
+          <button
+            type="button"
+            id="lb-next"
+            class="min-h-[44px] cursor-pointer border border-hairline bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            {lb.next[locale]}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

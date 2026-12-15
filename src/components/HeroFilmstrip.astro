@@ -1,0 +1,171 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { projects } from '../data/projects';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const hero = siteConfig.copy.hero;
+const featuredProjects = projects.filter((p) => p.featuredInHero);
+---
+
+<section
+  id="top"
+  data-hero-stage
+  class="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between border-b border-hairline bg-paper"
+>
+  <!-- Upper Minimalist Editorial Composition (No left spine, no "Available" fluff) -->
+  <div class="site-wrap flex-1 pt-7 pb-6 sm:pt-10 sm:pb-8 lg:pt-12">
+    <div class="flex flex-col justify-between gap-6">
+      <!-- Quiet Top Meta Row: Proof Tag + Visitor's Live Local Clock -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3.5 text-sm text-ink-secondary">
+        <p class="font-medium text-ink">{siteConfig.proofTag[locale]}</p>
+        <time
+          data-visitor-clock
+          aria-label="Local time"
+          class="font-mono text-xs text-ink-secondary tabular-nums"
+        >
+          --:--:--
+        </time>
+      </div>
+
+      <!-- Headline & Single 12-Word Sentence -->
+      <div class="max-w-4xl space-y-3.5">
+        <h1
+          data-split="lines"
+          data-intro
+          class="font-display text-[clamp(2.2rem,1.4rem+3.4vw,4.45rem)] leading-[0.98] font-black tracking-[-0.035em] text-ink"
+        >
+          {hero.headline[locale]}
+        </h1>
+        <p
+          data-reveal="up"
+          data-intro
+          data-delay="0.1"
+          class="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg"
+        >
+          {hero.sentence[locale]}
+        </p>
+      </div>
+
+      <!-- Two Tactile Pointer-Side Flood Actions -->
+      <div
+        data-reveal="up"
+        data-intro
+        data-delay="0.16"
+        class="flex flex-wrap items-center gap-3"
+      >
+        {siteConfig.showreel.enabled ? (
+          <button
+            type="button"
+            data-open-showreel
+            data-fill
+            class="btn-action btn-action--solid"
+          >
+            <span class="btn__fill" aria-hidden="true"></span>
+            <svg class="h-3 w-3 fill-current" viewBox="0 0 12 12" aria-hidden="true">
+              <polygon points="2,1 11,6 2,11" />
+            </svg>
+            <span>{hero.ctaShowreel[locale]}</span>
+            <span class="font-mono text-xs opacity-75 tabular-nums">{siteConfig.showreel.duration}</span>
+          </button>
+        ) : (
+          <a href="#works" data-fill class="btn-action btn-action--solid">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <svg class="h-3 w-3 fill-current" viewBox="0 0 12 12" aria-hidden="true">
+              <polygon points="2,1 11,6 2,11" />
+            </svg>
+            <span>{hero.ctaPrimary[locale]}</span>
+          </a>
+        )}
+
+        <a href="#contact" data-fill class="btn-action btn-action--outline group">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span>{hero.ctaSecondary[locale]}</span>
+          <svg class="arrow-nudge h-3.5 w-3.5 stroke-current" viewBox="0 0 16 16" fill="none" stroke-width="1.6" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure Full-Bleed Infinite Conveyor Belt (Zero text on cards; hover slows belt & lifts card; click opens details) -->
+  <div
+    data-conveyor-viewport
+    class="conveyor-viewport relative overflow-x-auto border-t border-hairline bg-surface py-6 md:overflow-x-clip"
+  >
+    <div data-conveyor-track class="conveyor-track flex w-max items-end gap-3.5 px-3.5">
+      {/* Primary interactive set */}
+      {featuredProjects.map((project, idx) => (
+        <button
+          type="button"
+          data-open-project={project.id}
+          data-hover-video={project.videoUrl}
+          data-cursor={hero.watch[locale]}
+          aria-label={`${project.client} ${project.title[locale]}`}
+          class="conveyor-card group relative w-[160px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[184px] lg:w-[204px]"
+        >
+          <div class="relative aspect-[9/16] w-full overflow-clip bg-ink">
+            <img
+              src={withBase(project.posterUrl)}
+              alt={project.alt[locale]}
+              width="720"
+              height="1280"
+              loading={idx < 4 ? 'eager' : 'lazy'}
+              fetchpriority={idx < 2 ? 'high' : undefined}
+              decoding="async"
+              class="conveyor-card__img h-full w-full object-cover"
+            />
+            {project.videoUrl && (
+              <video
+                data-preview-video
+                muted
+                loop
+                playsinline
+                preload="none"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            )}
+          </div>
+        </button>
+      ))}
+
+      {/* Seamless loop clone (decorative wrapper for mouse clicks; keeps keyboard & a11y strictly to the 8 real buttons) */}
+      {featuredProjects.map((project) => (
+        <div
+          aria-hidden="true"
+          data-open-project={project.id}
+          data-hover-video={project.videoUrl}
+          data-cursor={hero.watch[locale]}
+          class="conveyor-card conveyor-clone group relative hidden w-[160px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[184px] md:block lg:w-[204px]"
+        >
+          <div class="relative aspect-[9/16] w-full overflow-clip bg-ink">
+            <img
+              src={withBase(project.posterUrl)}
+              alt=""
+              width="720"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+              class="conveyor-card__img h-full w-full object-cover"
+            />
+            {project.videoUrl && (
+              <video
+                data-preview-video
+                muted
+                loop
+                playsinline
+                preload="none"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

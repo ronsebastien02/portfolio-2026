@@ -1,0 +1,176 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Loader from '../components/Loader.astro';
+import { siteConfig, type Locale } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  altPath?: string;
+  showLoader?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description = siteConfig.copy.meta.description[locale],
+  ogImage = 'og.png',
+  altPath,
+  showLoader = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} | ${siteConfig.name}`
+  : `${siteConfig.name} | ${siteConfig.copy.meta.title[locale]}`;
+
+const origin = Astro.site ?? new URL('https://example.github.io');
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImageUrl = new URL(withBase(ogImage), origin).href;
+const defaultAlt = locale === 'en' ? withBase('id/') : withBase('');
+const alternateHref = new URL(altPath ?? defaultAlt, origin).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.name,
+  jobTitle: siteConfig.roleTitle[locale],
+  description,
+  url: canonical,
+  email: `mailto:${siteConfig.contact.email}`,
+  sameAs: [siteConfig.contact.linkedinUrl],
+};
+
+// Self-hosted WOFF2 fonts resolved through withBase() so root and GitHub Pages sub-paths both work
+const fontFaces = `
+@font-face {
+  font-family: 'Switzer';
+  src: url('${withBase('fonts/switzer-400-normal.woff2')}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('${withBase('fonts/switzer-500-normal.woff2')}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('${withBase('fonts/switzer-600-normal.woff2')}') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('${withBase('fonts/archivo-700-normal.woff2')}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('${withBase('fonts/archivo-800-normal.woff2')}') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('${withBase('fonts/archivo-900-normal.woff2')}') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('${withBase('fonts/jetbrains-mono-400-normal.woff2')}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('${withBase('fonts/jetbrains-mono-500-normal.woff2')}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+`;
+---
+
+<!doctype html>
+<html lang={locale} data-type="service" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={locale === 'en' ? 'id' : 'en'} href={alternateHref} />
+    <meta name="theme-color" content="#F5F4EF" />
+
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+
+    <!-- OpenGraph & Twitter share cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'id_ID'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Above-the-fold self-hosted WOFF2 font preloads -->
+    <link rel="preload" href={withBase('fonts/switzer-400-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('fonts/switzer-500-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('fonts/archivo-800-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('fonts/jetbrains-mono-400-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <style set:html={fontFaces}></style>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Flag JS + motion before first paint so reduced-motion & no-JS remain fully visible -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{siteConfig.copy.nav.skip[locale]}</a>
+
+    <!-- Persistent Shutter Curtain & Cursor Follower -->
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">
+      <div class="curtain__panel"></div>
+    </div>
+    <div id="cursor" transition:persist="cursor" aria-hidden="true">
+      <span data-cursor-label></span>
+    </div>
+
+    {showLoader && <Loader />}
+
+    <slot />
+
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>
