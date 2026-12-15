@@ -208,9 +208,9 @@ Untuk menambah proyek baru, mengubah teks, atau mengaktifkan Showreel di masa de
   - [ ] Panduan pembuatan bucket Cloudflare R2 (verifikasi Bank Jago) & konfigurasi Public URL + CORS.
   - [ ] Kompresi/export 8–12 video pilihan (H.264 MP4 *faststart*) + thumbnail.
   - [ ] Ganti video placeholder dengan link R2 asli + lengkapi detail tiap proyek.
-- [ ] **Fase 5 — Audit SEO/Performa & Deploy ke GitHub Pages**
-  - [ ] Audit OpenGraph preview (tampilan link saat dibagikan ke WhatsApp/LinkedIn/Email) & responsivitas.
-  - [ ] Push ke repository GitHub & verifikasi auto-deploy GitHub Actions sampai live di `github.io`.
+- [ ] **Fase 5 — Audit SEO/Performa & Deploy ke GitHub Pages** *(Sedang Berjalan)*
+  - [x] Konfigurasi auto-deploy `.github/workflows/deploy.yml` & koneksi ke repo `https://github.com/ronsebastien02/portfolio-2026`.
+  - [ ] Aktifkan **Settings → Pages → Source: GitHub Actions** dan verifikasi live URL `https://ronsebastien02.github.io/portfolio-2026/`.
 - [ ] **Fase 6 — Pengembangan Lanjutan *(Opsional / Pasca-Rilis)***
   - [ ] Aktivasi **Showreel 2026** setelah selesai diedit.
   - [ ] Penambahan **Dark Mode Toggle** (versi gelap ala SERIN. L).

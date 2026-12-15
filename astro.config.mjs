@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Automatically adapts to GitHub Pages sub-path builds via env vars in GitHub Actions,
 // while keeping local development clean at http://127.0.0.1:4321/
-const site = process.env.SITE_URL || 'https://example.github.io';
+const site = process.env.SITE_URL || 'https://ronsebastien02.github.io';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
