@@ -128,7 +128,9 @@ function registerVisitorClock() {
 }
 
 // Infinite seamless Conveyor Belt carousel in Hero:
-// Glides continuously; smoothly slows down on hover so visitors can pick & lift a card cleanly.
+// - GPU-composited (force3D: true) for silky 60-144 FPS motion
+// - Smoothly brakes to a COMPLETE STOP (timeScale: 0) on hover so there is ZERO stuttering
+// - Resumes smoothly on leave and pauses off-screen
 function registerConveyorBelt() {
   onPage(() => {
     const viewport = document.querySelector<HTMLElement>('[data-conveyor-viewport]');
@@ -137,22 +139,23 @@ function registerConveyorBelt() {
 
     const loop = gsap.to(track, {
       xPercent: -50,
-      duration: 36,
+      duration: 30,
       ease: 'none',
       repeat: -1,
+      force3D: true,
     });
 
-    const slowDown = () => {
-      gsap.to(loop, { timeScale: 0.14, duration: 0.65, ease: ease.soft, overwrite: true });
+    const stopBelt = () => {
+      gsap.to(loop, { timeScale: 0, duration: 0.42, ease: ease.soft, overwrite: true });
     };
-    const resumeSpeed = () => {
-      gsap.to(loop, { timeScale: 1, duration: 0.75, ease: 'power2.out', overwrite: true });
+    const resumeBelt = () => {
+      gsap.to(loop, { timeScale: 1, duration: 0.65, ease: 'power2.out', overwrite: true });
     };
 
-    viewport.addEventListener('pointerenter', slowDown);
-    viewport.addEventListener('pointerleave', resumeSpeed);
-    viewport.addEventListener('focusin', slowDown);
-    viewport.addEventListener('focusout', resumeSpeed);
+    viewport.addEventListener('pointerenter', stopBelt);
+    viewport.addEventListener('pointerleave', resumeBelt);
+    viewport.addEventListener('focusin', stopBelt);
+    viewport.addEventListener('focusout', resumeBelt);
 
     const st = ScrollTrigger.create({
       trigger: viewport,
@@ -165,12 +168,56 @@ function registerConveyorBelt() {
     });
 
     return () => {
-      viewport.removeEventListener('pointerenter', slowDown);
-      viewport.removeEventListener('pointerleave', resumeSpeed);
-      viewport.removeEventListener('focusin', slowDown);
-      viewport.removeEventListener('focusout', resumeSpeed);
+      viewport.removeEventListener('pointerenter', stopBelt);
+      viewport.removeEventListener('pointerleave', resumeBelt);
+      viewport.removeEventListener('focusin', stopBelt);
+      viewport.removeEventListener('focusout', resumeBelt);
       st.kill();
       loop.kill();
+    };
+  });
+}
+
+// Viewport-aware silent auto-play controller for 6-second Cloudflare R2 hook loops
+// Loads lazily when entering viewport, fades in smoothly once playable, pauses off-screen,
+// and respects prefers-reduced-motion cleanly.
+function registerAutoplayPreviews() {
+  onPage(() => {
+    if (prefersReducedMotion()) return;
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-preview]'));
+    if (!videos.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target as HTMLVideoElement;
+          const src = vid.dataset.src;
+          if (!src) return;
+
+          if (entry.isIntersecting) {
+            if (!vid.src) {
+              vid.addEventListener(
+                'canplay',
+                () => {
+                  vid.style.opacity = '1';
+                },
+                { once: true }
+              );
+              vid.src = src;
+            }
+            vid.play().catch(() => {});
+          } else {
+            if (!vid.paused) vid.pause();
+          }
+        });
+      },
+      { rootMargin: '160px 0px' }
+    );
+
+    videos.forEach((v) => io.observe(v));
+    return () => {
+      io.disconnect();
+      videos.forEach((v) => v.pause());
     };
   });
 }
@@ -586,6 +633,7 @@ export function setupMotion() {
   registerButtonFill();
   registerVisitorClock();
   registerConveyorBelt();
+  registerAutoplayPreviews();
   registerCaseTimelineDriver();
   registerPortfolioControls();
 }

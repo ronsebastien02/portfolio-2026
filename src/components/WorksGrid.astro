@@ -28,7 +28,7 @@ const caseHref = (slug: string) =>
 <section id="works" class="border-b border-hairline bg-surface py-20 sm:py-28">
   <div class="site-wrap">
     <!-- Section Header + Filter Bar -->
-    <div class="mb-12 flex flex-col justify-between gap-8 border-b border-hairline pb-8 lg:flex-row lg:items-end">
+    <div class="mb-10 flex flex-col justify-between gap-7 border-b border-hairline pb-7 lg:flex-row lg:items-end">
       <div class="max-w-2xl">
         <h2
           data-split="lines"
@@ -36,12 +36,12 @@ const caseHref = (slug: string) =>
         >
           {copy.heading[locale]}
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+        <p class="mt-3.5 text-base leading-relaxed text-ink-secondary">
           {copy.subheading[locale]}
         </p>
       </div>
 
-      <!-- Deliverable Type Filters (44px accessible targets) -->
+      <!-- Deliverable Type Filters -->
       <div
         role="tablist"
         aria-label="Filter reels by deliverable"
@@ -62,23 +62,24 @@ const caseHref = (slug: string) =>
       </div>
     </div>
 
-    <!-- Strictly 9:16 Vertical Editorial Grid (2-col on mobile cuts scroll slog in half; 5-col on xl = 2 complete rows) -->
+    <!-- Behance-Inspired Tight Frameless 9:16 Mosaic Wall (4px gutters, 0px corners, live 6s hook loops) -->
     <div
       id="works-grid"
-      class="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-[repeat(4,minmax(0,1fr))] xl:grid-cols-[repeat(5,minmax(0,1fr))]"
+      class="mosaic-wall grid grid-cols-[repeat(2,minmax(0,1fr))] gap-1 sm:grid-cols-[repeat(3,minmax(0,1fr))] xl:grid-cols-[repeat(3,minmax(0,1fr))]"
     >
       {projects.map((project) => (
         <article
           data-project-card
           data-category={project.category}
-          class="reel-card flex min-w-0 flex-col"
+          class="mosaic-tile group relative min-w-0 overflow-clip bg-ink"
         >
+          <!-- Primary Click Target: Full Frameless 9:16 Live Hook Video -> Opens Full-Audio Cinema Lightbox -->
           <button
             type="button"
             data-open-project={project.id}
-            data-hover-video={project.videoUrl}
-            data-cursor={copy.preview[locale]}
-            class="reel-gate group cursor-pointer border border-hairline text-left"
+            data-cursor={watchLabel}
+            aria-label={`${watchLabel} ${project.client} ${project.title[locale]}`}
+            class="relative block aspect-[9/16] w-full cursor-pointer overflow-clip bg-ink text-left"
           >
             <img
               src={withBase(project.posterUrl)}
@@ -87,72 +88,49 @@ const caseHref = (slug: string) =>
               height="1280"
               loading="lazy"
               decoding="async"
-              class="reel-gate__img"
+              class="mosaic-tile__media h-full w-full object-cover"
             />
 
-            {project.videoUrl && (
+            {project.previewUrl && (
               <video
-                data-preview-video
+                data-autoplay-preview
+                data-src={project.previewUrl}
+                poster={withBase(project.posterUrl)}
                 muted
                 loop
                 playsinline
                 preload="none"
-                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                class="mosaic-tile__media pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
               />
             )}
 
+            <!-- Quiet Hover Gradient + Editorial Info Reveal (Zero visual noise at rest on desktop) -->
             <div
               aria-hidden="true"
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent"
+              class="mosaic-tile__scrim pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
             ></div>
-
-            <!-- RUSHES-inspired White Watch Pill (accessible name matches visible text cleanly) -->
-            <span class="reel-gate__pill absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 bg-surface px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-ink">
-              <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 12 12" aria-hidden="true">
-                <polygon points="2,1 11,6 2,11" />
-              </svg>
-              <span>{watchLabel}</span>
-              <span class="sr-only"> {project.client} {project.title[locale]}</span>
-              <span class="font-mono text-[11px] opacity-70 tabular-nums" aria-hidden="true">{project.duration}</span>
-            </span>
-
-            <span
-              aria-hidden="true"
-              class="absolute top-3 right-3 z-10 bg-ink/80 px-2 py-0.5 font-mono text-[11px] text-paper tabular-nums"
-            >
-              {project.index}
-            </span>
           </button>
 
-          <!-- Clean Metadata: Aligned single-line headers, concise tool badges (zero truncation) -->
-          <div class="mt-3 flex flex-1 flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 text-[11px] text-ink-secondary sm:text-xs">
-                <span class="whitespace-nowrap">{copy.filters[project.category][locale]}</span>
-                <span class="truncate">{project.industryShort[locale]}</span>
-              </div>
-              <h3 class="mt-1 font-display text-sm leading-snug font-extrabold tracking-[-0.015em] text-ink sm:text-base">
-                <a
-                  href={caseHref(project.slug)}
-                  class="inline-flex min-h-[32px] items-center transition-colors hover:text-accent"
-                >
-                  {project.client}
-                </a>
+          <!-- Clean Hover-Revealed Bottom Bar (always accessible on touch & keyboard focus) -->
+          <div class="mosaic-tile__bar pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-3.5 text-paper sm:p-5">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] text-paper/75 tabular-nums">
+                {project.index} / {copy.filters[project.category][locale]}
+              </p>
+              <h3 class="mt-0.5 truncate font-display text-base font-extrabold tracking-[-0.015em] text-paper sm:text-xl">
+                {project.client}
               </h3>
-              <p class="text-xs text-ink-secondary sm:text-sm">
+              <p class="truncate text-xs text-paper/80 sm:text-sm">
                 {project.title[locale]}
               </p>
             </div>
 
-            <div class="flex items-center justify-between gap-2 border-t border-hairline pt-2 text-[11px] sm:text-xs">
-              <span class="whitespace-nowrap text-ink-secondary">{project.toolsShort}</span>
-              <a
-                href={caseHref(project.slug)}
-                class="editorial-link inline-flex min-h-[32px] shrink-0 items-center font-medium text-ink"
-              >
-                {copy.readCase[locale]}
-              </a>
-            </div>
+            <a
+              href={caseHref(project.slug)}
+              class="pointer-events-auto inline-flex min-h-[36px] shrink-0 items-center border border-paper/45 bg-ink/70 px-3 text-xs font-medium whitespace-nowrap text-paper backdrop-blur-xs transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+            >
+              {copy.readCase[locale]}
+            </a>
           </div>
         </article>
       ))}

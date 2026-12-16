@@ -6,9 +6,11 @@ dist/
 .hallmark/
 .taste-skill/
 
-# Local Antigravity skills & raw unoptimized source logos (optimized versions live in public/logos/)
+# Local Antigravity skills, raw source logos & local video working folders (videos are hosted on Cloudflare R2)
 .agents/
 brand logo/
+curated reels/
+r2-upload/
 
 # Dependencies
 node_modules/

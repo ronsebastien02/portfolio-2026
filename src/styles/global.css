@@ -532,19 +532,22 @@ html:not(.js) #loader,
   }
 }
 
-/* Conveyor Belt Hero Cards: smooth lift & sibling focus dim on fine pointer hover */
+/* Conveyor Belt Hero Cards: GPU-smooth track + complete brake & clean lift on hover */
+.conveyor-track {
+  will-change: transform;
+}
 .conveyor-card {
   transition:
-    translate 0.45s var(--ease-out),
-    opacity 0.38s var(--ease-soft),
-    border-color 0.3s var(--ease-soft);
+    translate 0.4s var(--ease-out),
+    opacity 0.35s var(--ease-soft),
+    border-color 0.28s var(--ease-soft);
 }
 .conveyor-card__img {
-  transition: scale 0.6s var(--ease-out);
+  transition: scale 0.55s var(--ease-out);
 }
 @media (hover: hover) {
   .conveyor-viewport:hover .conveyor-card:not(:hover) {
-    opacity: 0.62;
+    opacity: 0.6;
   }
   .conveyor-card:hover,
   .conveyor-card:focus-visible {
@@ -555,7 +558,36 @@ html:not(.js) #loader,
   }
   .conveyor-card:hover .conveyor-card__img,
   .conveyor-card:focus-visible .conveyor-card__img {
-    scale: 1.04;
+    scale: 1.035;
+  }
+}
+
+/* Behance-Inspired Tight Frameless 9:16 Mosaic Wall (4px gutters, zero noise at rest) */
+.mosaic-tile__media {
+  transition: scale 0.6s var(--ease-out);
+}
+.mosaic-tile__scrim,
+.mosaic-tile__bar {
+  transition: opacity 0.32s var(--ease-soft), translate 0.38s var(--ease-out);
+}
+@media (hover: hover) {
+  .mosaic-tile__scrim,
+  .mosaic-tile__bar {
+    opacity: 0;
+  }
+  .mosaic-tile__bar {
+    translate: 0 8px;
+  }
+  .mosaic-tile:hover .mosaic-tile__scrim,
+  .mosaic-tile:focus-within .mosaic-tile__scrim,
+  .mosaic-tile:hover .mosaic-tile__bar,
+  .mosaic-tile:focus-within .mosaic-tile__bar {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .mosaic-tile:hover .mosaic-tile__media,
+  .mosaic-tile:focus-within .mosaic-tile__media {
+    scale: 1.03;
   }
 }
 

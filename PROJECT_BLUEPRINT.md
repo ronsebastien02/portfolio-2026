@@ -1,7 +1,7 @@
 # Project Blueprint — Website Portofolio Video Editor (2026)
 
-> **Status Proyek:** `Fase 3 (Revisi Figma) Selesai — Identitas Jauhar Zahron, Conveyor Belt Hero & 21 Brand Logo Wall Live`  
-> **Terakhir Diperbarui:** 15 Desember 2026  
+> **Status Proyek:** `Fase 4 Berjalan — 6 Video Curated Reels Ter-encode & Terhubung ke Cloudflare R2, Conveyor Belt Zero-Stutter & Tight Mosaic Grid Live`  
+> **Terakhir Diperbarui:** 16 Desember 2026  
 > **Lokasi Workspace:** `d:\01_PROJECTS\PORTOFOLIO 2026`  
 > **Catatan:** Dokumen ini adalah *single source of truth* yang merangkum seluruh konteks, strategi positioning, daftar brand, keputusan desain, arsitektur teknis, daftar skill Antigravity, serta peta jalan (roadmap) pengerjaan proyek.
 
@@ -202,12 +202,16 @@ Untuk menambah proyek baru, mengubah teks, atau mengaktifkan Showreel di masa de
   - [x] Ubah carousel Hero menjadi **Infinite Conveyor Belt** murni tanpa teks kartu (melambat mulus saat di-hover, kartu naik ter-highlight, klik langsung membuka Lightbox Details).
   - [x] Ganti seksi Brands menjadi **Visual Brand Logo Wall (21 logo asli)** dari folder `brand logo` teroptimasi di `public/logos/` (tampil *full-color* dalam grid 7×3 rapi dengan animasi *scale* halus saat di-hover, termasuk perbaikan kontras *Seiruma* & auto-trim *i-meal*/*Rumah Teh Indonesia*).
 - [ ] **Fase 3B — Finalisasi Kontak Asli (Email, LinkedIn, WhatsApp) & Cek Review Final**
-  - [ ] Jalankan *dev server* lokal untuk review langsung di browser (desktop & mobile).
-  - [ ] Masukkan Nama Profesional, Email, LinkedIn, WhatsApp, dan penyesuaian copywriting/visual sesuai masukan.
-- [ ] **Fase 4 — Setup Cloudflare R2 & Migrasi 8–12 Video Asli**
-  - [ ] Panduan pembuatan bucket Cloudflare R2 (verifikasi Bank Jago) & konfigurasi Public URL + CORS.
-  - [ ] Kompresi/export 8–12 video pilihan (H.264 MP4 *faststart*) + thumbnail.
-  - [ ] Ganti video placeholder dengan link R2 asli + lengkapi detail tiap proyek.
+  - [x] Review langsung & perbaikan teknis di browser lokal + live GitHub Pages.
+  - [x] Nama Profesional sudah di-set (`Jauhar Zahron`).
+  - [ ] Ganti placeholder Email, LinkedIn, dan WhatsApp di `src/data/site.ts` dengan kontak asli.
+- [ ] **Fase 4 — Setup Cloudflare R2 & Migrasi Video Asli (Dual-Video Pipeline)**
+  - [x] Pembuatan bucket Cloudflare R2 gratis ($0 tier, verifikasi Google Pay + Bank Jago) dengan Public URL `https://pub-71c779c5d6e3491281194d39fc5ba506.r2.dev` & CORS untuk GitHub Pages + localhost.
+  - [x] Encode batch pertama **6 curated reels** dari `curated reels/` menggunakan FFmpeg menjadi 12 file MP4 siap upload di `r2-upload/` (~90.7 MB total: 6× 6-detik silent hook `*-preview.mp4` 243–932 KB + 6× full 1080p audio `*-full.mp4` 4.2–29.6 MB) + 6 thumbnail WebP asli di `public/thumbnails/`.
+  - [x] Upgrade Hero Conveyor Belt (smooth full stop `timeScale: 0` saat hover tanpa stuttering + GPU compositing) dan Behance-inspired **Tight 9:16 Mosaic Grid** (`gap-1`, 0px corners, viewport-aware silent hook autoplay via `IntersectionObserver`, klik membuka Full Audio Lightbox).
+  - [x] Hubungkan seluruh URL R2 ke `src/data/projects.ts` (6 proyek asli: *i-meal ×2, Raditya Dika, OLAH Media, Dayagro, Project Orca*).
+  - [ ] Drag & drop 12 file MP4 dari `r2-upload/` ke Cloudflare R2 bucket (`Objects → Upload`).
+  - [ ] *(Opsional)* Tambahkan batch video kurasi berikutnya (target 8–12 karya terkuat) kapan saja.
 - [x] **Fase 5 — Audit SEO/Performa & Deploy ke GitHub Pages**
   - [x] Konfigurasi auto-deploy `.github/workflows/deploy.yml` (Node 24 + Actions v5/v7) & koneksi ke repo `https://github.com/ronsebastien02/portfolio-2026`.
   - [x] Deploy live ke `https://ronsebastien02.github.io/portfolio-2026/`.
@@ -220,8 +224,8 @@ Untuk menambah proyek baru, mengubah teks, atau mengaktifkan Showreel di masa de
 
 ## 7. Data yang Masih Perlu Dilengkapi Nanti (Saat Fase 3–4)
 
-* [ ] **Nama Profesional** untuk header & metadata website.
-* [ ] **Username GitHub & Nama Repository** target deployment.
-* [ ] **Detail Kontak:** Alamat Email profesional, URL LinkedIn, dan nomor WhatsApp bisnis.
-* [ ] **8–12 Video Pilihan Terbaik** beserta judul, brand, tipe karya, role spesifik, dan ringkasan singkatnya.
+* [x] **Nama Profesional** untuk header & metadata website (`Jauhar Zahron`).
+* [x] **Username GitHub & Nama Repository** target deployment (`ronsebastien02/portfolio-2026`).
+* [ ] **Detail Kontak:** Alamat Email profesional, URL LinkedIn, dan nomor WhatsApp bisnis di `src/data/site.ts`.
+* [ ] **Upload 12 file MP4** dari `r2-upload/` ke Cloudflare R2 + *(opsional)* tambahkan batch video ke-7 s/d ke-12.
 * [ ] *(Opsional)* File **CV/Resume PDF** untuk pelamaran kerja remote WFH.

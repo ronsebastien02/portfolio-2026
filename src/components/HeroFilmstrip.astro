@@ -17,7 +17,7 @@ const featuredProjects = projects.filter((p) => p.featuredInHero);
   data-hero-stage
   class="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between border-b border-hairline bg-paper"
 >
-  <!-- Upper Minimalist Editorial Composition (No left spine, no "Available" fluff) -->
+  <!-- Upper Minimalist Editorial Composition -->
   <div class="site-wrap flex-1 pt-7 pb-6 sm:pt-10 sm:pb-8 lg:pt-12">
     <div class="flex flex-col justify-between gap-6">
       <!-- Quiet Top Meta Row: Proof Tag + Visitor's Live Local Clock -->
@@ -93,21 +93,23 @@ const featuredProjects = projects.filter((p) => p.featuredInHero);
     </div>
   </div>
 
-  <!-- Pure Full-Bleed Infinite Conveyor Belt (Zero text on cards; hover slows belt & lifts card; click opens details) -->
+  <!-- Pure Full-Bleed Infinite Conveyor Belt:
+       - Auto-plays 6-second silent hook loops in parallel (Cloudflare R2 previewUrl)
+       - Smoothly brakes to a FULL STOP (timeScale: 0) on hover so there is zero stuttering
+       - Selected card lifts & highlights while siblings soften; click opens full-audio Lightbox -->
   <div
     data-conveyor-viewport
     class="conveyor-viewport relative overflow-x-auto border-t border-hairline bg-surface py-6 md:overflow-x-clip"
   >
-    <div data-conveyor-track class="conveyor-track flex w-max items-end gap-3.5 px-3.5">
-      {/* Primary interactive set */}
+    <div data-conveyor-track class="conveyor-track flex w-max items-end gap-3 px-3">
+      {/* Primary interactive set (6 curated real reels) */}
       {featuredProjects.map((project, idx) => (
         <button
           type="button"
           data-open-project={project.id}
-          data-hover-video={project.videoUrl}
           data-cursor={hero.watch[locale]}
           aria-label={`${project.client} ${project.title[locale]}`}
-          class="conveyor-card group relative w-[160px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[184px] lg:w-[204px]"
+          class="conveyor-card group relative w-[186px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[214px] lg:w-[238px]"
         >
           <div class="relative aspect-[9/16] w-full overflow-clip bg-ink">
             <img
@@ -120,28 +122,29 @@ const featuredProjects = projects.filter((p) => p.featuredInHero);
               decoding="async"
               class="conveyor-card__img h-full w-full object-cover"
             />
-            {project.videoUrl && (
+            {project.previewUrl && (
               <video
-                data-preview-video
+                data-autoplay-preview
+                data-src={project.previewUrl}
+                poster={withBase(project.posterUrl)}
                 muted
                 loop
                 playsinline
                 preload="none"
-                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                class="conveyor-card__img pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
               />
             )}
           </div>
         </button>
       ))}
 
-      {/* Seamless loop clone (decorative wrapper for mouse clicks; keeps keyboard & a11y strictly to the 8 real buttons) */}
+      {/* Seamless loop clone for desktop infinite glide (zero duplicate keyboard/a11y buttons) */}
       {featuredProjects.map((project) => (
         <div
           aria-hidden="true"
           data-open-project={project.id}
-          data-hover-video={project.videoUrl}
           data-cursor={hero.watch[locale]}
-          class="conveyor-card conveyor-clone group relative hidden w-[160px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[184px] md:block lg:w-[204px]"
+          class="conveyor-card conveyor-clone group relative hidden w-[186px] shrink-0 cursor-pointer border border-hairline bg-ink sm:w-[214px] md:block lg:w-[238px]"
         >
           <div class="relative aspect-[9/16] w-full overflow-clip bg-ink">
             <img
@@ -153,14 +156,16 @@ const featuredProjects = projects.filter((p) => p.featuredInHero);
               decoding="async"
               class="conveyor-card__img h-full w-full object-cover"
             />
-            {project.videoUrl && (
+            {project.previewUrl && (
               <video
-                data-preview-video
+                data-autoplay-preview
+                data-src={project.previewUrl}
+                poster={withBase(project.posterUrl)}
                 muted
                 loop
                 playsinline
                 preload="none"
-                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                class="conveyor-card__img pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
               />
             )}
           </div>

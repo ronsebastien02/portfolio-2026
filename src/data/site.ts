@@ -54,7 +54,7 @@ export const siteConfig = {
     enabled: false,
     duration: '00:45',
     videoUrl: '',
-    posterUrl: 'thumbnails/proj-01-imeal.webp',
+    posterUrl: 'thumbnails/imeal-packaging-motion.webp',
     title: {
       en: '2026 Vertical Showreel',
       id: 'Showreel Vertikal 2026',
@@ -206,8 +206,8 @@ export const siteConfig = {
         id: 'Karya vertikal pilihan',
       },
       subheading: {
-        en: 'Ten curated formats pulled from hundreds of daily agency deliveries. Open any frame to preview in full 9:16 or read the production notes.',
-        id: 'Sepuluh format kurasi dari ratusan video harian di agency. Klik frame mana saja untuk pratinjau penuh 9:16 atau baca catatan produksinya.',
+        en: 'Curated cuts from hundreds of agency deliveries. Every frame loops its opening hook; click any reel for full sound and production notes.',
+        id: 'Kurasi pilihan dari ratusan video agency. Setiap frame langsung memutar hook-nya; klik karya mana saja untuk versi penuh bersuara dan catatan produksi.',
       },
       filters: {
         all: { en: 'All reels', id: 'Semua' },
@@ -350,8 +350,8 @@ export const siteConfig = {
     },
     footer: {
       colophon: {
-        en: 'Set in Archivo and Switzer. Sample stills are editorial stand-ins pending final Cloudflare R2 reel uploads.',
-        id: 'Tipografi Archivo dan Switzer. Gambar sampul merupakan stand-in editorial sebelum unggahan video Cloudflare R2 final.',
+        en: 'Set in Archivo and Switzer. Built for fast 9:16 playback via Cloudflare R2.',
+        id: 'Tipografi Archivo dan Switzer. Dioptimalkan untuk pemutaran 9:16 cepat via Cloudflare R2.',
       },
       backToTop: {
         en: 'Top',
