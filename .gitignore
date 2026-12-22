@@ -10,7 +10,7 @@ dist/
 .agents/
 brand logo/
 curated reels/
-performance/
+/performance/
 r2-upload/
 
 # Dependencies
