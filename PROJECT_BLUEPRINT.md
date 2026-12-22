@@ -1,7 +1,7 @@
 # Project Blueprint — Website Portofolio Video Editor (2026)
 
-> **Status Proyek:** `Fase 4 Berjalan — 6 Video Curated Reels Ter-encode & Terhubung ke Cloudflare R2, Conveyor Belt Zero-Stutter & Tight Mosaic Grid Live`  
-> **Terakhir Diperbarui:** 16 Desember 2026  
+> **Status Proyek:** `Fase 4 Berjalan — 6 Curated Reels R2 + Seksi Views/Performance Bento (Ellips Haircare 24.5M+ Views) Live`  
+> **Terakhir Diperbarui:** 23 Desember 2026  
 > **Lokasi Workspace:** `d:\01_PROJECTS\PORTOFOLIO 2026`  
 > **Catatan:** Dokumen ini adalah *single source of truth* yang merangkum seluruh konteks, strategi positioning, daftar brand, keputusan desain, arsitektur teknis, daftar skill Antigravity, serta peta jalan (roadmap) pengerjaan proyek.
 
@@ -210,6 +210,8 @@ Untuk menambah proyek baru, mengubah teks, atau mengaktifkan Showreel di masa de
   - [x] Encode batch pertama **6 curated reels** dari `curated reels/` menggunakan FFmpeg menjadi 12 file MP4 siap upload di `r2-upload/` (~90.7 MB total: 6× 6-detik silent hook `*-preview.mp4` 243–932 KB + 6× full 1080p audio `*-full.mp4` 4.2–29.6 MB) + 6 thumbnail WebP asli di `public/thumbnails/`.
   - [x] Upgrade Hero Conveyor Belt (smooth full stop `timeScale: 0` saat hover tanpa stuttering + GPU compositing) dan Behance-inspired **Tight 9:16 Mosaic Grid** (`gap-1`, 0px corners, viewport-aware silent hook autoplay via `IntersectionObserver`, klik membuka Full Audio Lightbox).
   - [x] Hubungkan seluruh URL R2 ke `src/data/projects.ts` (6 proyek asli: *i-meal ×2, Raditya Dika, OLAH Media, Dayagro, Project Orca*).
+  - [x] Bangun seksi **Views & Performance Proof** (`src/components/PerformanceProof.astro` + `src/data/performance.ts`) bergaya Asymmetric 50/50 Bento ala Behance (`1 hero 2×2 + 2×2 sub-grid`) untuk 5 video top-performing **Ellips Haircare** (`24.5M+` total views terverifikasi live: `11.5M`, `5.3M`, `3.2M`, `3.1M`, `1.4M`), siap menerima thumbnail `.webp` / preview R2 kapan saja.
+  - [ ] Tambahkan 5 cover thumbnail (`.webp`/`.jpg`) atau file MP4 Ellips Haircare ke `public/thumbnails/performance/` lalu hubungkan di `src/data/performance.ts`.
   - [ ] Drag & drop 12 file MP4 dari `r2-upload/` ke Cloudflare R2 bucket (`Objects → Upload`).
   - [ ] *(Opsional)* Tambahkan batch video kurasi berikutnya (target 8–12 karya terkuat) kapan saja.
 - [x] **Fase 5 — Audit SEO/Performa & Deploy ke GitHub Pages**

@@ -1,0 +1,304 @@
+---
+import { siteConfig, type Locale } from '../data/site';
+import { performanceGroups, performanceSummary } from '../data/performance';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteConfig.copy.performance;
+---
+
+<section id="performance" class="border-b border-hairline bg-paper py-20 sm:py-28">
+  <div class="site-wrap">
+    <!-- Editorial Section Header + Aggregate Views Callout -->
+    <div class="mb-12 flex flex-col justify-between gap-7 border-b border-hairline pb-8 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <h2
+          data-split="lines"
+          class="font-display text-[clamp(2rem,1.35rem+2.5vw,3.5rem)] leading-[1.02] font-black tracking-[-0.03em] text-ink"
+        >
+          {copy.heading[locale]}
+        </h2>
+        <p class="mt-3.5 text-base leading-relaxed text-ink-secondary">
+          {copy.subheading[locale]}
+        </p>
+      </div>
+
+      <!-- Verified Aggregate Views Stat -->
+      <div class="border-l-2 border-accent pl-5 lg:text-right lg:border-l-0 lg:border-r-2 lg:pl-0 lg:pr-5">
+        <p class="font-display text-4xl leading-none font-black tracking-[-0.035em] text-ink tabular-nums sm:text-5xl">
+          {performanceSummary.totalViews[locale]}
+        </p>
+        <p class="mt-2 max-w-[26ch] text-xs leading-snug text-ink-secondary sm:text-sm">
+          {performanceSummary.caption[locale]}
+        </p>
+      </div>
+    </div>
+
+    <!-- Modular Per-Brand Asymmetric Bento Proof Walls -->
+    <div class="space-y-16">
+      {performanceGroups.map((group) => {
+        const heroVideo = group.videos.find((v) => v.featured) ?? group.videos[0];
+        const gridVideos = group.videos.filter((v) => v.id !== heroVideo.id);
+
+        return (
+          <div class="space-y-4">
+            {/* Brand Proof Strip */}
+            <div class="flex flex-col justify-between gap-4 border border-hairline bg-surface px-4 py-3.5 sm:flex-row sm:items-center sm:px-6">
+              <div class="flex items-center gap-4">
+                <img
+                  src={withBase(group.logoSrc)}
+                  alt={group.brandName}
+                  width="120"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[
+                    'h-7 w-auto max-w-[104px] object-contain sm:h-8',
+                    group.blendMultiply && 'mix-blend-multiply',
+                  ]}
+                />
+                <div class="border-l border-hairline pl-4">
+                  <p class="font-display text-sm font-extrabold tracking-[-0.015em] text-ink sm:text-base">
+                    {group.brandName}
+                  </p>
+                  <p class="font-mono text-xs text-ink-secondary">
+                    {group.handle} · {group.platform}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:justify-end sm:text-sm">
+                <span class="font-mono font-semibold text-ink tabular-nums">
+                  {group.totalViews[locale]}
+                </span>
+                <span class="text-ink-secondary">{group.videoCountLabel[locale]}</span>
+              </div>
+            </div>
+
+            {/* Behance-Inspired Asymmetric 50/50 Bento Wall: 1 Giant 2x2 Hero Left + 2x2 Sub-Grid Right */}
+            <div class="grid grid-cols-1 gap-1 lg:grid-cols-2">
+              {/* Left Half: Giant 9:16 Hero Outlier Card */}
+              <a
+                href={heroVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor={copy.openShort[locale]}
+                aria-label={`${heroVideo.title[locale]} (${heroVideo.views[locale]} ${copy.viewsWord[locale]} - ${copy.openOnTikTok[locale]})`}
+                class="perf-tile perf-tile--hero group relative flex aspect-[9/16] w-full flex-col justify-between overflow-clip bg-ink text-paper lg:aspect-auto lg:h-full"
+              >
+                {heroVideo.posterUrl ? (
+                  <>
+                    <img
+                      src={withBase(heroVideo.posterUrl)}
+                      alt={heroVideo.title[locale]}
+                      width="720"
+                      height="1280"
+                      loading="lazy"
+                      decoding="async"
+                      class="perf-tile__media absolute inset-0 h-full w-full object-cover"
+                    />
+                    {heroVideo.previewUrl && (
+                      <video
+                        data-autoplay-preview
+                        data-src={heroVideo.previewUrl}
+                        poster={withBase(heroVideo.posterUrl)}
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        class="perf-tile__media pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"
+                    ></div>
+                  </>
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    class="perf-slate pointer-events-none absolute inset-0"
+                  >
+                    <span class="perf-slate__tick perf-slate__tick--tl"></span>
+                    <span class="perf-slate__tick perf-slate__tick--tr"></span>
+                    <span class="perf-slate__tick perf-slate__tick--bl"></span>
+                    <span class="perf-slate__tick perf-slate__tick--br"></span>
+                  </div>
+                )}
+
+                {/* Top Bar: Rank + Platform + External Arrow */}
+                <div class="relative z-10 flex items-center justify-between gap-3 p-6 sm:p-8">
+                  <span class="font-mono text-xs tracking-[0.06em] text-paper/75 uppercase tabular-nums">
+                    {heroVideo.rank} / {heroVideo.platform} · {copy.topPerformer[locale]}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-xs text-paper/80 transition-colors group-hover:text-paper">
+                    <span class="hidden sm:inline">{copy.openOnTikTok[locale]}</span>
+                    <svg
+                      class="arrow-nudge h-4 w-4 stroke-current"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke-width="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+                    </svg>
+                  </span>
+                </div>
+
+                {/* Center Editorial Title (prominent in slate mode, tucked cleanly above views when poster is added) */}
+                {!heroVideo.posterUrl && (
+                  <div class="relative z-10 my-auto px-6 py-6 sm:px-8">
+                    <p class="font-mono text-xs text-accent uppercase tracking-[0.08em]">
+                      {group.brandName}
+                    </p>
+                    <h3 class="mt-2.5 max-w-[18ch] font-display text-2xl leading-[1.06] font-black tracking-[-0.025em] text-paper sm:text-4xl">
+                      {heroVideo.title[locale]}
+                    </h3>
+                    <p class="mt-3 max-w-[36ch] text-sm leading-relaxed text-paper/75 sm:text-base">
+                      {heroVideo.hookNote[locale]}
+                    </p>
+                  </div>
+                )}
+
+                {/* Bottom Signature Behance Views Overlay */}
+                <div class="relative z-10 flex items-end justify-between gap-4 p-6 sm:p-8">
+                  <div>
+                    {heroVideo.posterUrl && (
+                      <h3 class="mb-2 max-w-[26ch] font-display text-lg leading-tight font-extrabold tracking-[-0.02em] text-paper sm:text-2xl">
+                        {heroVideo.title[locale]}
+                      </h3>
+                    )}
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                      <svg
+                        class="h-6 w-6 shrink-0 fill-current text-paper sm:h-8 sm:w-8"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z" />
+                      </svg>
+                      <span class="font-display text-4xl leading-none font-black tracking-[-0.03em] text-paper tabular-nums sm:text-6xl">
+                        {heroVideo.views[locale]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="hidden flex-col items-end font-mono text-[11px] text-paper/70 tabular-nums sm:flex">
+                    <span>{heroVideo.likes} {copy.likes[locale]}</span>
+                    <span>{heroVideo.saves} {copy.saves[locale]}</span>
+                  </div>
+                </div>
+              </a>
+
+              {/* Right Half: 2x2 Sub-Grid of 4 Vertical 9:16 Proof Cards */}
+              <div class="grid grid-cols-2 gap-1">
+                {gridVideos.map((video) => (
+                  <a
+                    href={video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor={copy.openShort[locale]}
+                    aria-label={`${video.title[locale]} (${video.views[locale]} ${copy.viewsWord[locale]} - ${copy.openOnTikTok[locale]})`}
+                    class="perf-tile group relative flex aspect-[9/16] w-full flex-col justify-between overflow-clip bg-ink text-paper"
+                  >
+                    {video.posterUrl ? (
+                      <>
+                        <img
+                          src={withBase(video.posterUrl)}
+                          alt={video.title[locale]}
+                          width="720"
+                          height="1280"
+                          loading="lazy"
+                          decoding="async"
+                          class="perf-tile__media absolute inset-0 h-full w-full object-cover"
+                        />
+                        {video.previewUrl && (
+                          <video
+                            data-autoplay-preview
+                            data-src={video.previewUrl}
+                            poster={withBase(video.posterUrl)}
+                            muted
+                            loop
+                            playsinline
+                            preload="none"
+                            class="perf-tile__media pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+                          />
+                        )}
+                        <div
+                          aria-hidden="true"
+                          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/30"
+                        ></div>
+                      </>
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        class="perf-slate perf-slate--sub pointer-events-none absolute inset-0"
+                      >
+                        <span class="perf-slate__tick perf-slate__tick--tl"></span>
+                        <span class="perf-slate__tick perf-slate__tick--tr"></span>
+                        <span class="perf-slate__tick perf-slate__tick--bl"></span>
+                        <span class="perf-slate__tick perf-slate__tick--br"></span>
+                      </div>
+                    )}
+
+                    {/* Top Row */}
+                    <div class="relative z-10 flex items-center justify-between gap-2 p-4 sm:p-5">
+                      <span class="font-mono text-[10px] tracking-[0.06em] text-paper/70 uppercase tabular-nums sm:text-[11px]">
+                        {video.rank} / {video.platform}
+                      </span>
+                      <svg
+                        class="arrow-nudge h-3.5 w-3.5 shrink-0 stroke-paper/80 group-hover:stroke-paper"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke-width="1.6"
+                        aria-hidden="true"
+                      >
+                        <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+                      </svg>
+                    </div>
+
+                    {/* Center Title (Slate Mode) */}
+                    {!video.posterUrl && (
+                      <div class="relative z-10 my-auto px-4 py-3 sm:px-5">
+                        <h3 class="font-display text-sm leading-[1.12] font-extrabold tracking-[-0.02em] text-paper sm:text-lg">
+                          {video.title[locale]}
+                        </h3>
+                        <p class="mt-1.5 hidden text-xs leading-snug text-paper/70 sm:line-clamp-2 sm:block">
+                          {video.hookNote[locale]}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Bottom-Left Signature Views Count */}
+                    <div class="relative z-10 p-4 sm:p-5">
+                      {video.posterUrl && (
+                        <h3 class="mb-1.5 line-clamp-2 font-display text-xs leading-tight font-bold text-paper/95 sm:text-sm">
+                          {video.title[locale]}
+                        </h3>
+                      )}
+                      <div class="flex items-center gap-1.5 sm:gap-2">
+                        <svg
+                          class="h-4 w-4 shrink-0 fill-current text-paper sm:h-5 sm:w-5"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z" />
+                        </svg>
+                        <span class="font-display text-xl leading-none font-black tracking-[-0.025em] text-paper tabular-nums sm:text-2xl">
+                          {video.views[locale]}
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

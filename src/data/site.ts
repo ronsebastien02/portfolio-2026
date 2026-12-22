@@ -158,6 +158,7 @@ export const siteConfig = {
     nav: {
       skip: { en: 'Skip to content', id: 'Lompat ke konten utama' },
       works: { en: 'Reels', id: 'Karya' },
+      performance: { en: 'Results', id: 'Performa' },
       clients: { en: 'Clients', id: 'Klien' },
       practice: { en: 'Services', id: 'Layanan' },
       contact: { en: 'Contact', id: 'Kontak' },
@@ -222,6 +223,40 @@ export const siteConfig = {
       preview: {
         en: 'Preview',
         id: 'Putar',
+      },
+    },
+    performance: {
+      heading: {
+        en: 'Views and performance',
+        id: 'Performa dan capaian views',
+      },
+      subheading: {
+        en: 'Selected brand edits ranked by verified public views. Click any card to inspect the live post directly on TikTok.',
+        id: 'Karya pilihan yang diurutkan berdasarkan jumlah views publik terverifikasi. Klik kartu mana saja untuk melihat postingan aslinya di TikTok.',
+      },
+      topPerformer: {
+        en: 'Top performer',
+        id: 'Performa tertinggi',
+      },
+      openOnTikTok: {
+        en: 'Watch on TikTok',
+        id: 'Lihat di TikTok',
+      },
+      openShort: {
+        en: 'TikTok',
+        id: 'TikTok',
+      },
+      viewsWord: {
+        en: 'views',
+        id: 'views',
+      },
+      likes: {
+        en: 'likes',
+        id: 'suka',
+      },
+      saves: {
+        en: 'saves',
+        id: 'simpan',
       },
     },
     clients: {

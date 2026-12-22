@@ -608,6 +608,70 @@ html:not(.js) #loader,
   opacity: 1;
 }
 
+/* Performance Proof Bento Wall (Behance-inspired 50/50 asymmetric proof grid) */
+.perf-tile {
+  background-color: #131312;
+  transition: background-color 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft);
+}
+.perf-tile__media {
+  transition: scale 0.65s var(--ease-out);
+}
+.perf-slate {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(217, 56, 30, 0.14), transparent 46%),
+    linear-gradient(180deg, #191917 0%, #10100f 100%);
+  transition: opacity 0.32s var(--ease-soft);
+}
+.perf-slate--sub {
+  background: linear-gradient(180deg, #1b1b19 0%, #111110 100%);
+}
+.perf-slate__tick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(245, 244, 239, 0.24);
+  transition: border-color 0.28s var(--ease-soft);
+}
+.perf-slate__tick--tl {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.perf-slate__tick--tr {
+  top: 8px;
+  right: 8px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+.perf-slate__tick--bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+.perf-slate__tick--br {
+  right: 8px;
+  bottom: 8px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+@media (hover: hover) {
+  .perf-tile:hover,
+  .perf-tile:focus-visible {
+    background-color: #1c1c1a;
+    box-shadow: inset 0 0 0 1px rgba(245, 244, 239, 0.38);
+  }
+  .perf-tile:hover .perf-tile__media,
+  .perf-tile:focus-visible .perf-tile__media {
+    scale: 1.035;
+  }
+  .perf-tile:hover .perf-slate__tick,
+  .perf-tile:focus-visible .perf-slate__tick {
+    border-color: var(--c-accent);
+  }
+}
+
 /* Horizontal filmstrip minimal scrollbar */
 .filmstrip-scroll {
   scrollbar-width: thin;

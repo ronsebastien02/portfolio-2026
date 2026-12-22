@@ -36,6 +36,11 @@ const anchorPrefix = isInnerPage ? homeUrl : '';
             <span class="roll__text">{nav.works[locale]}</span>
           </span>
         </a>
+        <a href={`${anchorPrefix}#performance`} class="roll text-sm font-medium text-ink">
+          <span class="roll__mask" data-label={nav.performance[locale]}>
+            <span class="roll__text">{nav.performance[locale]}</span>
+          </span>
+        </a>
         <a href={`${anchorPrefix}#clients`} class="roll text-sm font-medium text-ink">
           <span class="roll__mask" data-label={nav.clients[locale]}>
             <span class="roll__text">{nav.clients[locale]}</span>
@@ -109,6 +114,9 @@ const anchorPrefix = isInnerPage ? homeUrl : '';
   <div class="site-wrap flex items-center justify-between gap-4">
     <a href={`${anchorPrefix}#works`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink">
       {nav.works[locale]}
+    </a>
+    <a href={`${anchorPrefix}#performance`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink-secondary">
+      {nav.performance[locale]}
     </a>
     <a href={`${anchorPrefix}#clients`} class="inline-flex min-h-[40px] items-center text-xs font-medium text-ink-secondary">
       {nav.clients[locale]}
