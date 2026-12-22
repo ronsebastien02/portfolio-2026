@@ -23,6 +23,7 @@ export interface BrandPerformanceGroup {
   brandName: string;
   handle: string;
   logoSrc: string;
+  brandColor?: string;
   blendMultiply?: boolean;
   platform: 'TikTok' | 'Instagram Reels';
   totalViews: LocalizedText;
@@ -48,6 +49,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
     brandName: 'Ellips Haircare',
     handle: '@ellips_haircare',
     logoSrc: 'logos/ellips.svg',
+    brandColor: '#f45197',
     platform: 'TikTok',
     totalViews: {
       en: '24.5M views',
@@ -83,7 +85,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
         saves: '526',
         shares: '279',
         url: 'https://www.tiktok.com/@ellips_haircare/video/7667936156524268820',
-        posterUrl: '',
+        posterUrl: 'thumbnails/performance/ellips-hijab-outdoor.webp',
         previewUrl: '',
       },
       {
@@ -106,7 +108,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
         saves: '262',
         shares: '86',
         url: 'https://www.tiktok.com/@ellips_haircare/video/7671216547968339220',
-        posterUrl: '',
+        posterUrl: 'thumbnails/performance/ellips-hair-prep.webp',
         previewUrl: '',
       },
       {
@@ -129,7 +131,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
         saves: '192',
         shares: '174',
         url: 'https://www.tiktok.com/@ellips_haircare/video/7682372420136619285',
-        posterUrl: '',
+        posterUrl: 'thumbnails/performance/ellips-warning-kusam.webp',
         previewUrl: '',
       },
       {
@@ -152,7 +154,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
         saves: '118',
         shares: '51',
         url: 'https://www.tiktok.com/@ellips_haircare/video/7668562680650730772',
-        posterUrl: '',
+        posterUrl: 'thumbnails/performance/ellips-rambut-tipis.webp',
         previewUrl: '',
       },
       {
@@ -175,7 +177,7 @@ export const performanceGroups: BrandPerformanceGroup[] = [
         saves: '389',
         shares: '125',
         url: 'https://www.tiktok.com/@ellips_haircare/video/7678164011032087829',
-        posterUrl: '',
+        posterUrl: 'thumbnails/performance/ellips-hair-mist.webp',
         previewUrl: '',
       },
     ],

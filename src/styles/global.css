@@ -616,6 +616,21 @@ html:not(.js) #loader,
 .perf-tile__media {
   transition: scale 0.65s var(--ease-out);
 }
+.perf-tile__cue {
+  opacity: 0.9;
+  transition: opacity 0.28s var(--ease-soft), translate 0.32s var(--ease-out);
+}
+@media (hover: hover) {
+  .perf-tile__cue {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  .perf-tile:hover .perf-tile__cue,
+  .perf-tile:focus-visible .perf-tile__cue {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 .perf-slate {
   background:
     radial-gradient(circle at 82% 18%, rgba(217, 56, 30, 0.14), transparent 46%),
