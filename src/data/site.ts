@@ -227,16 +227,20 @@ export const siteConfig = {
     },
     performance: {
       heading: {
-        en: 'Views and performance',
-        id: 'Performa dan capaian views',
+        en: 'Campaign reach and views',
+        id: 'Jangkauan kampanye dan views',
       },
       subheading: {
-        en: 'Selected brand edits ranked by verified public views. Click any card to inspect the live post directly on TikTok.',
-        id: 'Karya pilihan yang diurutkan berdasarkan jumlah views publik terverifikasi. Klik kartu mana saja untuk melihat postingan aslinya di TikTok.',
+        en: 'Selected commercial edits scaled through paid social and TikTok Spark Ads. Click any card to view the live post.',
+        id: 'Karya komersial pilihan yang didorong melalui kampanye iklan berbayar dan TikTok Spark Ads. Klik kartu mana saja untuk melihat postingan aslinya.',
       },
       topPerformer: {
-        en: 'Top performer',
-        id: 'Performa tertinggi',
+        en: 'Top reach',
+        id: 'Jangkauan tertinggi',
+      },
+      paidTag: {
+        en: 'TikTok Spark Ads',
+        id: 'TikTok Spark Ads',
       },
       openOnTikTok: {
         en: 'Watch on TikTok',

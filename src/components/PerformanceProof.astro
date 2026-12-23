@@ -72,7 +72,7 @@ const copy = siteConfig.copy.performance;
                     {group.brandName}
                   </p>
                   <p class="font-mono text-xs text-ink-secondary">
-                    {group.handle} · {group.platform}
+                    {group.handle} · {group.campaignType[locale]}
                   </p>
                 </div>
               </div>
@@ -197,9 +197,8 @@ const copy = siteConfig.copy.performance;
                     </span>
                   </div>
 
-                  <div class="hidden flex-col items-end font-mono text-[11px] text-paper/85 tabular-nums drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:flex">
-                    <span>{heroVideo.likes} {copy.likes[locale]}</span>
-                    <span>{heroVideo.saves} {copy.saves[locale]}</span>
+                  <div class="hidden font-mono text-[11px] tracking-[0.04em] text-paper/85 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:block">
+                    <span>{copy.paidTag[locale]}</span>
                   </div>
                 </div>
               </a>

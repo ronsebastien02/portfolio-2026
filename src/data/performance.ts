@@ -26,6 +26,7 @@ export interface BrandPerformanceGroup {
   brandColor?: string;
   blendMultiply?: boolean;
   platform: 'TikTok' | 'Instagram Reels';
+  campaignType: LocalizedText;
   totalViews: LocalizedText;
   videoCountLabel: LocalizedText;
   summary: LocalizedText;
@@ -38,8 +39,8 @@ export const performanceSummary = {
     id: '24,5 jt+',
   },
   caption: {
-    en: 'Verified views across 5 featured Ellips Haircare TikTok edits',
-    id: 'Views terverifikasi dari 5 video pilihan Ellips Haircare di TikTok',
+    en: 'Campaign views across 5 scaled Ellips Haircare TikTok ads',
+    id: 'Total views kampanye dari 5 iklan TikTok Ellips Haircare',
   },
 };
 
@@ -51,17 +52,21 @@ export const performanceGroups: BrandPerformanceGroup[] = [
     logoSrc: 'logos/ellips.svg',
     brandColor: '#f45197',
     platform: 'TikTok',
+    campaignType: {
+      en: 'Paid Campaign · Spark Ads',
+      id: 'Kampanye Berbayar · Spark Ads',
+    },
     totalViews: {
       en: '24.5M views',
       id: '24,5 jt views',
     },
     videoCountLabel: {
-      en: 'Top 5 TikTok edits',
-      id: '5 video TikTok teratas',
+      en: '5 scaled ad creatives',
+      id: '5 video iklan teratas',
     },
     summary: {
-      en: 'Hook-led vertical product storytelling built around relatable haircare pain points and rapid opening visual cues.',
-      id: 'Storytelling produk vertikal berbasis hook masalah rambut sehari-hari dengan pancingan visual cepat di detik pembuka.',
+      en: 'Hook-led vertical ad creatives edited to hold early attention and pass brand QA for large-scale TikTok Spark Ads spend.',
+      id: 'Video iklan vertikal berbasis hook yang diedit untuk menahan perhatian di detik pembuka dan lolos standar brand untuk kampanye TikTok Spark Ads.',
     },
     videos: [
       {
